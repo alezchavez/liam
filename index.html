@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>¿Me das otra oportunidad?</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:url("descarga.webp") center center/cover no-repeat;
+    padding:20px;
+}
+
+.overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.55);
+}
+
+.card{
+    position:relative;
+    z-index:2;
+    width:100%;
+    max-width:850px;
+    padding:40px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.12);
+    backdrop-filter:blur(12px);
+    color:white;
+    text-align:center;
+    box-shadow:0 0 30px rgba(0,0,0,.3);
+}
+
+h1{
+    color:#f0bfff;
+    margin-bottom:25px;
+    font-size:2rem;
+}
+
+p{
+    line-height:1.8;
+    font-size:17px;
+    text-align:left;
+}
+
+.botones{
+    margin-top:30px;
+}
+
+button{
+    border:none;
+    padding:12px 22px;
+    border-radius:20px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+    transition:.3s;
+}
+
+.si{
+    background:#c77dff;
+    color:white;
+}
+
+.si:hover{
+    transform:scale(1.1);
+}
+
+.no{
+    background:white;
+    color:#c77dff;
+}
+
+.extras{
+    margin-top:25px;
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+}
+
+.extras button{
+    background:#d8a7ff;
+    color:white;
+}
+
+.extras button:hover{
+    transform:scale(1.05);
+}
+
+#respuesta{
+    display:none;
+    margin-top:25px;
+    font-size:22px;
+    color:#ffd6ff;
+    font-weight:bold;
+}
+
+.mensaje{
+    display:none;
+    margin-top:20px;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,0.15);
+    text-align:left;
+}
+</style>
+</head>
+
+<body>
+
+<div class="overlay"></div>
+
+<div class="card">
+
+<h1>¿Me das otra oportunidad?</h1>
+
+<p>
+Hola, niño bonito.<br><br>
+
+La razón por la que quiero volver contigo es porque sé que te sigo amando y de verdad lo hago.
+Sé que en su momento te hice sentir mal y me arrepiento mucho de ello.<br><br>
+
+Quiero estar contigo y hacer las cosas bien. Sé que tengo todo el amor del mundo para dar
+y quiero que seas tú quien lo reciba. No me importa verme arrastrado ni dejar el orgullo
+de lado por intentarlo, porque sé que realmente vales la maldita pena.<br><br>
+
+Quiero demostrarte que puedo hacerlo mejor, que aprendí de mis errores y que estoy dispuesto
+a esforzarme para que las cosas funcionen. No porque me sienta solo o porque necesite a alguien,
+sino porque te quiero a ti.<br><br>
+
+Tal vez no pueda cambiar lo que pasó, pero sí puedo demostrarte que mis sentimientos siguen
+siendo reales. Y si aún existe una oportunidad, por pequeña que sea, me gustaría intentarlo
+una vez más contigo.<br><br>
+
+Porque, a pesar de todo, sigo pensando que vales cada intento y cada esfuerzo que pueda hacer.
+</p>
+
+<div class="botones">
+    <button class="si" onclick="mostrarRespuesta()">Sí 💜</button>
+    <button class="no" id="noBtn">No 😔</button>
+</div>
+
+<div id="respuesta">
+Gracias por darme otra oportunidad. Prometo demostrarte que valió la pena. 💜
+</div>
+
+<h2 style="margin-top:30px; color:#ffd6ff;">🎵 Nuestra canción</h2>
+<div class="extras">
+    <button onclick="window.open('https://open.spotify.com/track/2w12ff20i8N3QGJ4nL8H8J','_blank')">
+        🎵 Patada de Ahogado
+    </button>
+</div>
+
+<iframe
+    style="border-radius:12px; margin-top:15px;"
+    src="https://open.spotify.com/embed/track/2w12ff20i8N3QGJ4nL8H8J"
+    width="100%"
+    height="152"
+    frameborder="0"
+    allowfullscreen=""
+    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+    loading="lazy">
+</iframe>
+
+<div id="mensaje" class="mensaje"></div>
+
+</div>
+
+<script>
+function mostrarRespuesta(){
+    document.getElementById("respuesta").style.display = "block";
+}
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", () => {
+    const x = Math.random() * (window.innerWidth - 150);
+    const y = Math.random() * (window.innerHeight - 80);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+});
+</script>
+
+</body>
+</html>
